@@ -7,6 +7,20 @@
     @vite(['resources/css/app.css'])
 </head>
 <body class="p-4">
+    <nav class="flex justify-between items-center bg-white border-b border-gray-300 px-4 py-3 mb-4">
+    <span class="font-bold text-lg">MyFlorist</span>
+
+    <div class="flex items-center gap-3">
+        <span class="text-sm text-gray-600">{{ auth()->user()->name }}</span>
+
+        <form action="/logout" method="POST" onsubmit="return confirm('Yakin ingin keluar?')">
+            @csrf
+            <button type="submit" class="bg-red-500 text-white text-sm px-3 py-1 rounded">
+                Logout
+            </button>
+        </form>
+    </div>
+</nav>
     @php $isUpdateError = $errors->hasBag('update'); @endphp
 
     <h1 class="text-2xl font-bold">Tabel Item MyFlorist</h1>
