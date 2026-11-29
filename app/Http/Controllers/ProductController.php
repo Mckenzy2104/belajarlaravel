@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Product;
+use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\Request;
 
 class ProductController extends Controller
@@ -61,5 +62,14 @@ class ProductController extends Controller
         $product->delete();
 
         return redirect('/products')->with('success', 'Produk berhasil dihapus!');
+    }
+        public function downloadPdf()
+    {
+        $products = Product::all();
+
+        $pdf = Pdf::loadView('products.report', compact('products'))
+            ->setPaper('a4', 'portrait');
+
+        return $pdf->download('laporan-produk-myflorist.pdf');
     }
 }
