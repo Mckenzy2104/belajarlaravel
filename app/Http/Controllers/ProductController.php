@@ -2,16 +2,50 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Category;
 use App\Models\Product;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\Request;
 
 class ProductController extends Controller
 {
+    private function aturan(): array
+    {
+        return [
+            'nama_item' => 'required',
+            'harga' => 'required|integer|min:0',
+            'stok' => 'required|integer|min:0',
+            'deskripsi' => 'nullable',
+            'category_id' => 'nullable|exists:categories,id',
+        ];
+    }
+
+    private function pesan(): array
+    {
+        return [
+            'required' => ':attribute wajib diisi.',
+            'integer' => ':attribute harus berupa angka bulat.',
+            'min' => ':attribute tidak boleh kurang dari :min.',
+            'exists' => ':attribute tidak valid.',
+        ];
+    }
+
+    private function atribut(): array
+    {
+        return [
+            'nama_item' => 'Nama produk',
+            'harga' => 'Harga',
+            'stok' => 'Stok',
+            'category_id' => 'Kategori',
+        ];
+    }
+
     public function index()
     {
-        $products = Product::all();
-        return view('products.index', compact('products'));
+        $products = Product::with('category')->get();
+        $categories = Category::orderByRaw("nama = 'Lainnya'")->orderBy('nama')->get();
+
+        return view('products.index', compact('products', 'categories'));
     }
 
     public function create()
@@ -21,12 +55,7 @@ class ProductController extends Controller
 
     public function store(Request $request)
     {
-        $data = $request->validate([
-            'nama_item' => 'required',
-            'harga' => 'required|integer',
-            'stok' => 'required|integer',
-            'deskripsi' => 'nullable',
-        ]);
+        $data = $request->validate($this->aturan(), $this->pesan(), $this->atribut());
 
         Product::create($data);
 
@@ -45,12 +74,7 @@ class ProductController extends Controller
 
     public function update(Request $request, Product $product)
     {
-        $data = $request->validate([
-            'nama_item' => 'required',
-            'harga' => 'required|integer',
-            'stok' => 'required|integer',
-            'deskripsi' => 'nullable',
-        ]);
+        $data = $request->validateWithBag('update', $this->aturan(), $this->pesan(), $this->atribut());
 
         $product->update($data);
 
@@ -63,7 +87,8 @@ class ProductController extends Controller
 
         return redirect('/products')->with('success', 'Produk berhasil dihapus!');
     }
-        public function downloadPdf()
+
+    public function downloadPdf()
     {
         $products = Product::all();
 
