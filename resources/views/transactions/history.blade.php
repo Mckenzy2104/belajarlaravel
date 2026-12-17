@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>History Transaksi - MyFlorist</title>
+    <title>History Transaksi - Kedai SanSan</title>
     @vite(['resources/css/app.css'])
 </head>
 <body class="min-h-screen bg-zinc-950 text-zinc-100">
@@ -29,7 +29,7 @@
             </div>
         </div>
 
-        {{-- Tabel history --}}
+        <div class="flex justify-end mb-3"><a href="/transactions/history/pdf" class="border border-zinc-700 hover:border-amber-400 hover:text-amber-400 text-zinc-300 px-4 py-2 rounded-lg transition">Download PDF</a></div>{{-- Tabel history --}}
         <div class="bg-zinc-900 border border-zinc-800 rounded-2xl overflow-x-auto">
             <table class="w-full text-sm">
                 <thead>
@@ -37,7 +37,7 @@
                         <th class="px-4 py-3 font-medium">No</th>
                         <th class="px-4 py-3 font-medium">No Nota</th>
                         <th class="px-4 py-3 font-medium">Waktu</th>
-                        <th class="px-4 py-3 font-medium">Barang</th>
+                        <th class="px-4 py-3 font-medium">Menu</th>
                         <th class="px-4 py-3 font-medium text-right">Total</th>
                     </tr>
                 </thead>

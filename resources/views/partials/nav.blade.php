@@ -1,10 +1,10 @@
 <nav class="flex justify-between items-center bg-zinc-900 border-b border-zinc-800 px-4 sm:px-8 py-3">
     <div class="flex items-center gap-4 sm:gap-6">
-        <span class="text-lg font-semibold text-amber-400">MyFlorist</span>
+        <span class="font-serif text-lg font-semibold tracking-[0.25em] text-amber-400 uppercase">Kedai SanSan</span>
         <div class="flex items-center gap-1 text-sm">
             <a href="/products"
                 class="px-3 py-1.5 rounded-lg transition {{ request()->is('products*') ? 'bg-amber-400/10 text-amber-400' : 'text-zinc-400 hover:text-zinc-100' }}">
-                Item
+                Menu
             </a>
             <a href="/transactions"
                 class="px-3 py-1.5 rounded-lg transition {{ request()->is('transactions') ? 'bg-amber-400/10 text-amber-400' : 'text-zinc-400 hover:text-zinc-100' }}">

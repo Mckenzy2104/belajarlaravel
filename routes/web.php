@@ -21,5 +21,6 @@ Route::middleware('auth')->group(function () {
 
     Route::get('/transactions', [TransactionController::class, 'index']);
     Route::get('/transactions/history', [TransactionController::class, 'history']);
+    Route::get('/transactions/history/pdf', [TransactionController::class, 'historyPdf']);
     Route::post('/transactions', [TransactionController::class, 'store']);
 });

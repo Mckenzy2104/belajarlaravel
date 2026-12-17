@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-    <title>Laporan Produk MyFlorist</title>
+    <title>Laporan Produk KedaiSanSan</title>
     <style>
         @page { margin: 40px 36px 70px 36px; }
 
@@ -33,12 +33,12 @@
 </head>
 <body>
 
-    <div class="footer">MyFlorist &bull; Halaman <span class="halaman"></span></div>
+    <div class="footer">KedaiSanSan &bull; Halaman <span class="halaman"></span></div>
 
     <table width="100%">
         <tr>
             <td valign="bottom">
-                <div class="merek">MyFlorist</div>
+                <div class="merek">KedaiSanSan</div>
                 <div class="judul">Laporan Produk</div>
             </td>
             <td class="cetak" valign="bottom">
@@ -53,7 +53,7 @@
         <thead>
             <tr>
                 <th style="width: 6%;">No</th>
-                <th style="width: 23%;">Nama Item</th>
+                <th style="width: 23%;">Nama Menu</th>
                 <th style="width: 17%;">Harga</th>
                 <th style="width: 8%;">Stok</th>
                 <th style="width: 46%;">Deskripsi</th>
@@ -70,7 +70,7 @@
             </tr>
             @empty
             <tr>
-                <td colspan="5" class="tengah">Belum ada data produk.</td>
+                <td colspan="5" class="tengah">Belum ada data menu.</td>
             </tr>
             @endforelse
         </tbody>

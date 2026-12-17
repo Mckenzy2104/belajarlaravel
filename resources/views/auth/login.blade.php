@@ -3,15 +3,22 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Login MyFlorist</title>
+    <title>Masuk - Kedai SanSan</title>
     @vite(['resources/css/app.css'])
 </head>
 <body class="min-h-screen flex items-center justify-center bg-zinc-950 text-zinc-100 p-4">
     <div class="w-full max-w-sm">
         <div class="text-center mb-8">
-            <p class="text-xs tracking-[0.3em] text-amber-400 uppercase">Inventaris</p>
-            <h1 class="text-3xl font-semibold mt-2">MyFlorist</h1>
-            <p class="text-sm text-zinc-400 mt-2">Masuk untuk mengelola produk toko bunga.</p>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="w-10 h-10 mx-auto mb-4 text-amber-400">
+                <path d="M3 11h18a9 9 0 0 1-18 0Z" />
+                <path d="M9 21h6" />
+                <path d="M9 3c0 1.5 1 1.5 1 3" />
+                <path d="M14 3c0 1.5 1 1.5 1 3" />
+            </svg>
+            <p class="text-xs tracking-[0.3em] text-amber-400 uppercase">Selamat datang</p>
+            <h1 class="font-serif text-3xl font-semibold tracking-[0.2em] uppercase mt-2">Kedai SanSan</h1>
+            <div class="w-12 h-px bg-amber-400/60 mx-auto mt-3"></div>
+            <p class="text-sm text-zinc-400 mt-3">Kelola menu, stok, dan penjualan kedai.</p>
         </div>
 
         <form action="/login" method="POST"
@@ -61,7 +68,7 @@
             </button>
         </form>
 
-        <p class="text-center text-xs text-zinc-600 mt-6">MyFlorist &copy; 2026</p>
+        <p class="text-center text-xs text-zinc-600 mt-6">Kedai SanSan &copy; 2026</p>
     </div>
 
     <script>

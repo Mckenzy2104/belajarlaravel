@@ -95,6 +95,6 @@ class ProductController extends Controller
         $pdf = Pdf::loadView('products.report', compact('products'))
             ->setPaper('a4', 'portrait');
 
-        return $pdf->download('laporan-produk-myflorist.pdf');
+        return $pdf->download('laporan-produk-kedai-sansan.pdf');
     }
 }
